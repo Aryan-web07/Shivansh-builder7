@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects - Shivansh Builders</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="bootstrap-overrides.css">
+    <style>
+        :root {
+            --bg-deep: #0f0c29;
+            --text-light: #f1f5f9;
+            --text-muted: #cbd5e1;
+            --btn-gold: #d4af37;
+            --btn-gold-hover: #b4942b;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animated Aurora Hero - Refined */
+        .project-hero {
+            height: 55vh;
+            min-height: 450px;
+            background: linear-gradient(135deg, rgba(2, 6, 23, 0.95), rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.9)), url('pic1.png');
+            background-size: 400% 400%;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 0;
+            /* Removed margin to flush with first section */
+            position: relative;
+            overflow: hidden;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .project-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transform: perspective(1000px) rotateX(0deg);
+            transition: transform 0.5s ease;
+        }
+
+        .project-hero-content:hover {
+            transform: perspective(1000px) rotateX(0deg) scale(1.01);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-hero h1 {
+            font-size: 3.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+            background: linear-gradient(to right, #fff, #a8e063, #00f260, #fff);
+            background-size: 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 8s linear infinite;
+        }
+
+        @keyframes shineText {
+            to {
+                background-position: 300% center;
+            }
+        }
+
+        .project-hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 10;
+            opacity: 0.8;
+        }
+
+        .scroll-mouse {
+            width: 24px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-wheel {
+            width: 3px;
+            height: 6px;
+            background: #fff;
+            border-radius: 2px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollBounce 2s infinite;
+        }
+
+        @keyframes scrollBounce {
+            0% {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+
+            50% {
+                transform: translate(-50%, 15px);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translate(-50%, 0);
+                opacity: 0;
+            }
+        }
+
+        /* --- Full Width Project Sections --- */
+        .project-section-wrapper {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        .project-section {
+            width: 100%;
+            padding: 6rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Ocean Section - Blue/Cyan Gradient */
+        .section-ocean {
+            background: linear-gradient(to right, #2c3e50, #4ca1af);
+            /* Smooth Blue-Grey-Cyan */
+        }
+
+        /* Forest Section - Green Gradient */
+        .section-forest {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            /* Deep Forest Green */
+        }
+
+        /* Shaantim Section - Warm/Elegant */
+        .section-shaantim {
+            background: linear-gradient(135deg, #434343 0%, #000000 100%);
+            /* Elegant Dark Grey/Black */
+        }
+
+        .project-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            padding: 0 2rem;
+        }
+
+        .project-container.reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* Image Styling - Smaller & Rounded */
+        .project-img-box {
+            flex: 0 0 450px;
+            /* Fixed width matching reference */
+            height: 400px;
+            /* Constrained height */
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-img-box:hover img {
+            transform: scale(1.05);
+            /* Subtle zoom */
+        }
+
+        /* Content Styling - Clean & Professional */
+        .project-text-box {
+            flex: 1;
+            color: var(--text-light);
+            text-align: left;
+        }
+
+        .project-text-box h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .project-text-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            /* Smaller sizing */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .project-text-box p {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            /* Compact text */
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* Button Styling - Reference Match */
+        .btn-ref-style {
+            display: inline-block;
+            background-color: var(--btn-gold);
+            color: #fff;
+            padding: 0.7rem 1.8rem;
+            border-radius: 6px;
+            /* Slightly rounded */
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: none;
+            text-transform: capitalize;
+        }
+
+        .btn-ref-style:hover {
+            background-color: var(--btn-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+
+        @media (max-width: 900px) {
+            .project-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .project-container {
+                flex-direction: column !important;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .project-img-box {
+                flex: none;
+                width: 100%;
+                max-width: 100%;
+                height: 300px;
+            }
+
+            .project-text-box {
+                text-align: center;
+            }
+
+            .project-text-box h2::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="cropped-logo-300x150.png" alt="Shivansh Builder Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="invest.html">Invest with Us</a></li>
+                <li><a href="index.html#partner">Partner</a></li>
+                <li><a href="index.html#career">Career</a></li>
+
+                <li><a href="index.html#footer">Contact</a></li>
+            </ul>
+            <!-- Mobile Menu Toggler -->
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="project-hero">
+        <div class="project-hero-content">
+            <h1>Our Masterpieces</h1>
+            <p>
+                Where visionary architecture meets the tranquility of nature.<br>
+                Explore our curated collection of premium developments.
+            </p>
+        </div>
+
+        <div class="scroll-indicator" onclick="window.scrollBy({top: window.innerHeight, behavior: 'smooth'})">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Projects Wrapper -->
+    <div class="project-section-wrapper">
+
+        <!-- Project 1: Ocean Paradise (Blue/Cyan Theme) -->
+        <section class="project-section section-ocean">
+            <div class="project-container">
+                <div class="project-img-box">
+                    <img src="pic1.png" alt="Ocean Paradise">
+                </div>
+                <div class="project-text-box">
+                    <h3>Sindhudurg</h3>
+                    <h2>Ocean Paradise</h2>
+                    <p>Ocean Paradise by Shivansh Builders & Promoters Pvt Ltd is a premier project designed to offer an
+                        unparalleled coastal living experience. Located in the serene region of <strong>Tondavali
+                            Village, Sindhudurg</strong>, this exclusive development spans <strong>198 acres</strong> of
+                        prime beachfront land.</p>
+                    <p>Whether you’re looking for a tranquil retreat, a weekend getaway, or a smart investment, our
+                        thoughtfully planned plots offer the perfect opportunity to own a piece of paradise. Experience
+                        the perfect blend of nature and modern living.</p>
+                    <a href="https://oceanparadise.in/" target="_blank" class="btn-ref-style">View Project</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project 2: Forest Haven (Green Theme) -->
+        <section class="project-section section-forest">
+            <div class="project-container reverse">
+                <div class="project-img-box">
+                    <img src="pic2.png" alt="Forest Haven">
+                </div>
+                <div class="project-text-box">
+                    <h3>Dodamarg, Goa</h3>
+                    <h2>Forest Haven</h2>
+                    <p>Welcome to Forest Haven – a unique luxury farmhouse community nestled in the serene landscapes of
+                        <strong>Dodamarg</strong>, just 25 km from Mopa Airport, Goa. Designed for those who seek peace,
+                        privacy, and prosperity.
+                    </p>
+                    <p>Each 1-acre plot comes with a beautifully crafted fully furnished 1 BHK wooden cottage and a
+                        private outdoor jacuzzi. Forest Haven is also an investment in sustainability, featuring a
+                        professionally managed sandalwood plantation on every plot.</p>
+                    <a href="https://foresthaven.in/" target="_blank" class="btn-ref-style">View Project</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project 3: SHAANTIM (Elegant Dark Theme) -->
+        <section class="project-section section-shaantim">
+            <div class="project-container">
+                <div class="project-img-box">
+                    <img src="pic3.png" alt="SHAANTIM Villas">
+                </div>
+                <div class="project-text-box">
+                    <h3>Uttarakhand</h3>
+                    <h2>SHAANTIM Villas</h2>
+                    <p>SHAANTIM – “The Serenity – Villas” is a premium development located in the heart of nature at
+                        <strong>Sainik Colony, Kashipur</strong>. Just a short drive from Delhi/NCR, it is nestled near
+                        the lush green forests of Jim Corbett National Park.
+                    </p>
+                    <p>Featuring an exclusive range of Sal Wood, Pine Wood, and Rose Wood villas (2 BHK to 5 BHK), each
+                        home is crafted with premium finishes, offering a lifestyle that combines tranquility, luxury,
+                        and adventure in one unique setting.</p>
+                    <a href="https://shaantimvillas.com/" target="_blank" class="btn-ref-style">View Project</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-4 text-center">
+        <p>&copy; 2024 Shivansh Builders. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- GSAP Scrips -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script type="module" src="script.js"></script>
+    <script>
+        // Hero Animation
+        const tl = gsap.timeline();
+        tl.to(".project-hero h1", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out", delay: 0.2 })
+            .to(".project-hero p", { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, "-=0.8");
+
+        // Staggered reveal of project features
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.project-section').forEach(section => {
+            gsap.from(section.querySelector('.project-img-box'), {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 75%"
+                }
+            });
+            gsap.from(section.querySelector('.project-text-box'), {
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                delay: 0.2,
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 75%"
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

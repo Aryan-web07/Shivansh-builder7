@@ -1,0 +1,68 @@
+/* =========================================
+   Shivansh Builders - Bootstrap Overrides
+   =========================================
+   Project: Shivansh Builders Website
+   Functionality: Customizes Bootstrap defaults to match theme
+   Author: Shivansh Builders Team
+   ========================================= */
+
+/* --- Bootstrap Compatibility Overrides --- */
+/* Ensure our custom typography wins */
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+}
+
+/* Override Bootstrap Link Styles */
+a {
+    text-decoration: none !important;
+    color: inherit;
+    /* Don't be blue */
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+    /* Gold on hover */
+}
+
+/* Override Bootstrap Button Focus Ring (it's ugly blue) */
+.btn:focus,
+.btn:active:focus,
+.btn-primary:focus,
+.btn-secondary:focus {
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.4) !important;
+    /* Gold Glow */
+    outline: none !important;
+}
+
+/* Ensure Container padding doesn't conflict */
+.container {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+/* Fix Bootstrap 'row' causing horizontal scroll if not careful */
+.row {
+    margin-right: -1rem;
+    margin-left: -1rem;
+}
+
+/* Ensure inputs don't get Bootstrap's white background on focus if we want dark */
+.form-control:focus {
+    background-color: rgba(30, 41, 59, 0.8);
+    border-color: #FFD700;
+    box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+    color: white;
+}

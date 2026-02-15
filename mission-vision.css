@@ -1,0 +1,174 @@
+/* =========================================
+   Shivansh Builders - Mission & Vision Styles
+   =========================================
+   Project: Shivansh Builders Website
+   Functionality: Specific styles for Mission/Vision section
+   Author: Shivansh Builders Team
+   ========================================= */
+
+/* --- Premium Mission & Vision Section --- */
+
+.mission-vision-section {
+    position: relative;
+    padding: 120px 5%;
+    min-height: 90vh;
+    /* Cinematic height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* 1. Dark Luxury Color Grading & Background Image */
+    background-image: url('baku.png');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* Parallax effect */
+    z-index: 10;
+}
+
+/* 3. Gradient Overlay (Cinematic Readability) */
+.mission-vision-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Dark Luxury Grading: Deep Navy/Charcoal with Gradient */
+    background:
+        linear-gradient(to bottom,
+            rgba(2, 6, 23, 0.85) 0%,
+            /* Darker Top */
+            rgba(2, 6, 23, 0.4) 40%,
+            /* Lighter Center for Clarity */
+            rgba(2, 6, 23, 0.4) 60%,
+            rgba(2, 6, 23, 0.9) 100%
+            /* Darker Bottom */
+        ),
+        radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+    /* Vignette */
+    z-index: 1;
+    backdrop-filter: blur(2px);
+    /* 2. Depth Effect (Subtle Blur) */
+}
+
+/* 4. Cinematic Atmosphere (Texture/Grain - Optional subtle polish) */
+.mission-vision-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.2;
+}
+
+.mv-container {
+    position: relative;
+    z-index: 3;
+    /* Elevated Layout */
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1400px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+/* --- Glassmorphic Floating Cards --- */
+.mv-card {
+    flex: 1;
+    min-width: 350px;
+    max-width: 600px;
+    background: rgba(20, 25, 40, 0.6);
+    /* Dark Translucent */
+    backdrop-filter: blur(15px);
+    /* Glossy Blur */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* White/Glass border */
+    padding: 60px 50px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    /* Soft Shadow Separation */
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover Lift */
+.mv-card:hover {
+    transform: translateY(-10px);
+    background: rgba(30, 35, 50, 0.7);
+    border-color: rgba(255, 215, 0, 0.3);
+    /* Gold Hint */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.mv-icon {
+    margin-bottom: 2rem;
+    color: var(--gold, #d4af37);
+    background: rgba(212, 175, 55, 0.1);
+    padding: 15px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.mv-title {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+    font-size: 2.2rem;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.mv-text {
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.85);
+    /* Highly readable */
+    font-weight: 300;
+    text-align: left;
+}
+
+/* Highlighting key terms (as per existing HTML) */
+.text-gold {
+    color: #d4af37;
+    font-weight: 500;
+}
+
+/* Motion: Subtle Slow Zoom on Background (Optional CSS Animation) */
+@keyframes subtleZoom {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.05);
+    }
+}
+
+/* Ensure responsiveness */
+@media screen and (max-width: 900px) {
+    .mv-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .mv-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 40px 30px;
+    }
+
+    .mission-vision-section {
+        padding: 80px 5%;
+        background-attachment: scroll;
+        /* Better performance on mobile */
+    }
+}
